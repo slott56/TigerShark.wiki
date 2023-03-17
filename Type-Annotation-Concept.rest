@@ -1,0 +1,16 @@
+The intent is to have classes that look like the original ``facade`` module.
+
+::
+
+    class DateOrTimePeriod(Segment):
+        _segment_name = "DTP"
+        type: str = Element(1, x12type=enum(date_or_time_qualifier))
+        format_qualifier: str = Element(2, x12type=ID, min_size=2, max_size=3)
+        time: datetime = Element(3, x12type=D8, qualifier=(2, "D8"))
+        time_range: tuple[datetime, datetime] = Element(3, x12type=DR, qualifier=(2, "RD8"))
+
+This is a minor, but profound change.
+
+First, it defines a **much** more Pythonic structure; one the parallels ``dataclasses`` and ``pydantic``.
+
+Second, and more important, it seems possible to write a segment parser that can consume text from the source message and build Segments, Loops, Elements, and Messages.
