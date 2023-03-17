@@ -14,3 +14,7 @@ This is a minor, but profound change.
 First, it defines a **much** more Pythonic structure; one the parallels ``dataclasses`` and ``pydantic``.
 
 Second, and more important, it seems possible to write a segment parser that can consume text from the source message and build Segments, Loops, Elements, and Messages.
+
+For the top-level structure, a generator from a source definition seems helpful. Other Implementation Guide documents provide the definitions. We want to map the source document to Python class definitions in a much more transparent way than the current implementation does.
+
+The parser *should* be part of this Message/Loop/Segment/Element hierarchy. Each of these layers has a ``_parse()`` method that tries to consume text, matching the text it finds against the subsidiary structural elements. 
